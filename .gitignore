@@ -1,0 +1,52 @@
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+env/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+*.pyo
+
+# ── Node / VS Code Extension ─────────────────────────────────────────────────
+node_modules/
+extension/out/
+extension/dist/
+*.vsix
+.vscode-test/
+
+# ── Database & Logs ───────────────────────────────────────────────────────────
+*.db
+*.sqlite3
+*.log
+
+# ── Secrets ───────────────────────────────────────────────────────────────────
+.env
+
+# ── CodeGuardian Runtime ──────────────────────────────────────────────────────
+.codeguardian_sandbox/
+
+# ── Model Weights (large, use Git LFS or HuggingFace Hub) ────────────────────
+models/codeguardian_model_lora/
+models/*.zip
+models/*.bin
+models/*.safetensors
+
+# ── OS & Editor Artifacts ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# ── Internal Dev Files (cleaned up) ──────────────────────────────────────────
+prompt_extracted.txt
+
+evaluation/repair_diagnostics/
+evaluation/gemini_*/
+evaluation/checkpoint.json

@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-checks:
+    name: Backend Analysis Smoke Check (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Compile backend and verify all language parsers
+        env:
+          CODEGUARDIAN_AI_PROVIDER: mock
+        run: |
+          python -m compileall -q backend shared
+          python - <<'PY'
+          from backend.analysis.static_analyzer import StaticAnalysisEngine
+
+          samples = {
+              "python": ("broken.py", "def broken(:\n    return 1"),
+              "javascript": ("broken.js", "function broken( {"),
+              "typescript": ("broken.ts", "const value: number = ;"),
+              "javascriptreact": ("broken.jsx", "const value = <div>;"),
+              "typescriptreact": ("broken.tsx", "const value: JSX.Element = <div>;"),
+              "java": ("Broken.java", "class Broken { void f( { }"),
+              "c": ("broken.c", "int main( { return 0; }"),
+              "cpp": ("broken.cpp", "int main( { return 0; }"),
+              "go": ("broken.go", "package main\nfunc main( {"),
+          }
+          for language, (path, source) in samples.items():
+              issues = StaticAnalysisEngine.analyze(source, path, "ci-smoke", language)
+              if not issues:
+                  raise SystemExit(f"No syntax diagnostic returned for {language}")
+              print(f"{language}: {issues[0].title}")
+          PY
+
+  extension-build:
+    name: Extension Build (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["20", "22"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+
+      - name: Install extension dependencies
+        working-directory: extension
+        run: npm ci
+
+      - name: Build extension
+        working-directory: extension
+        run: npm run build
+
+      - name: Package extension
+        working-directory: extension
+        run: npx @vscode/vsce package --no-yarn
+
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: codeguardian-ai-${{ matrix.node-version }}.vsix
+          path: extension/*.vsix
+          retention-days: 30
