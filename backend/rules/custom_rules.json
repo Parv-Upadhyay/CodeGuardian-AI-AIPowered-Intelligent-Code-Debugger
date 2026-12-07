@@ -1,0 +1,82 @@
+{
+  "version": "1.0",
+  "description": "CodeGuardian AI centralized custom detection rules & fix hints. Edit or append entries under 'rules' — changes load on startup and auto-reload on save.",
+  "rules": [
+    {
+      "id": "CG-RULE-PY-REQUESTS-TIMEOUT",
+      "name": "HTTP Request Missing Timeout",
+      "description": "Calling requests.get/post/put/delete without a timeout= argument can hang indefinitely if the upstream server stalls.",
+      "severity": "WARNING",
+      "category": "RUNTIME_ERROR",
+      "confidence": "HIGH",
+      "languages": ["python"],
+      "pattern_type": "regex",
+      "pattern": "\\brequests\\.(?P<method>get|post|put|delete)\\((?P<args>(?!.*\\btimeout\\s*=)[^)]+)\\)",
+      "fix_hint": "Pass an explicit timeout keyword argument (for example, timeout=10) to HTTP client calls.",
+      "rewrite": {
+        "replacement": "requests.${method}(${args}, timeout=10)"
+      },
+      "enabled": true
+    },
+    {
+      "id": "CG-RULE-PY-MKTEMP",
+      "name": "Insecure Temporary File via tempfile.mktemp()",
+      "description": "tempfile.mktemp() is vulnerable to race conditions (TOCTOU) because the path is returned before the file is securely created.",
+      "severity": "ERROR",
+      "category": "SECURITY_ISSUE",
+      "confidence": "HIGH",
+      "languages": ["python"],
+      "pattern_type": "regex",
+      "pattern": "\\btempfile\\.mktemp\\((?P<args>[^)]*)\\)",
+      "fix_hint": "Replace tempfile.mktemp() with tempfile.NamedTemporaryFile(delete=False) or tempfile.TemporaryFile().",
+      "rewrite": {
+        "replacement": "tempfile.NamedTemporaryFile(delete=False)"
+      },
+      "enabled": true
+    },
+    {
+      "id": "CG-RULE-JS-DOCUMENT-WRITE",
+      "name": "Unsafe document.write() DOM Injection",
+      "description": "document.write() allows unescaped HTML injection (XSS) and blocks progressive page rendering.",
+      "severity": "ERROR",
+      "category": "SECURITY_ISSUE",
+      "confidence": "HIGH",
+      "languages": ["javascript", "typescript", "javascriptreact", "typescriptreact"],
+      "pattern_type": "regex",
+      "pattern": "\\bdocument\\.write\\((?P<arg>[^)]*)\\)",
+      "fix_hint": "Avoid document.write(); create DOM nodes safely and assign element.textContent instead.",
+      "enabled": true
+    },
+    {
+      "id": "CG-RULE-ALL-FIXME-MARKER",
+      "name": "Unresolved FIXME Marker",
+      "description": "A FIXME comment indicates known broken or incomplete code that needs attention before shipping.",
+      "severity": "WARNING",
+      "category": "CODE_QUALITY",
+      "confidence": "HIGH",
+      "languages": ["*"],
+      "pattern_type": "substring",
+      "pattern": "FIXME:",
+      "case_sensitive": false,
+      "match_comments": true,
+      "fix_hint": "Resolve the issue described in the FIXME note and remove the marker comment once verified.",
+      "enabled": true
+    },
+    {
+      "id": "CG-RULE-PY-PRINT-DEBUG",
+      "name": "Debug print() Left in Source Code (Optional Example Rule)",
+      "description": "Debug print() calls bypass configured logging levels and formatters.",
+      "severity": "INFORMATION",
+      "category": "CODE_QUALITY",
+      "confidence": "MEDIUM",
+      "languages": ["python"],
+      "pattern_type": "regex",
+      "pattern": "\\bprint\\((?P<args>[^)]*)\\)",
+      "fix_hint": "Replace print(...) with logging.info(...) so log verbosity can be controlled cleanly.",
+      "rewrite": {
+        "replacement": "logging.info(${args})"
+      },
+      "enabled": false
+    }
+  ]
+}
