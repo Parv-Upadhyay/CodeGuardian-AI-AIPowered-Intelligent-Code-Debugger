@@ -1,0 +1,36 @@
+# .vscodeignore — tells vsce what NOT to include in the .vsix package
+
+# Source TypeScript (compiled JS is in /out)
+src/
+tsconfig.json
+esbuild.js
+
+# Dev dependencies
+node_modules/
+
+# Source maps (save size)
+**/*.map
+
+# Tests inside the extension folder (if any)
+test/
+**/*.test.ts
+**/*.spec.ts
+
+# Git files
+.git/
+.gitignore
+
+# Editor config
+.vscode/**
+!.vscode/extensions.json
+
+# Evaluation, diagnostics, credentials, and Python development artifacts
+evaluation/**
+diagnostics/**
+**/tests/**
+**/.env
+**/.env.*
+**/*.env
+**/__pycache__/**
+**/*.pyc
+.pytest_cache/**

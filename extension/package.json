@@ -1,0 +1,284 @@
+{
+  "name": "codepilot-guardian-ai",
+  "displayName": "CodePilotGuardian AI",
+  "description": "AI-driven bug detection, root cause analysis, quick fixes, and validation in VS Code. Supports Python, JavaScript, TypeScript, JSX, TSX, Java, C, C++, Go, Rust, and C#.",
+  "version": "1.1.13",
+  "publisher": "Parv-Upadhyay",
+  "license": "MIT",
+  "icon": "icon.png",
+  "homepage": "https://github.com/codeguardian-ai/codeguardian-vscode",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codeguardian-ai/codeguardian-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/codeguardian-ai/codeguardian-vscode/issues"
+  },
+  "keywords": [
+    "ai",
+    "debugging",
+    "bug detection",
+    "code analysis",
+    "python",
+    "javascript",
+    "typescript",
+    "gemini",
+    "linter",
+    "fix"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages",
+    "Testing"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:python",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onLanguage:java",
+    "onLanguage:cpp",
+    "onLanguage:c",
+    "onLanguage:go",
+    "onLanguage:rust",
+    "onLanguage:csharp"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeguardian.analyzeCurrentFile",
+        "title": "CodePilotGuardian AI: Analyze Current File (Static + Deep Scan)",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(search)"
+      },
+      {
+        "command": "codeguardian.explainBug",
+        "title": "CodePilotGuardian AI: Explain Bug & Root Cause",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(question)"
+      },
+      {
+        "command": "codeguardian.suggestAndValidateFix",
+        "title": "CodePilotGuardian AI: Suggest & Validate Fix",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "codeguardian.quickFixIssue",
+        "title": "CodePilotGuardian AI: Quick Fix Selected Issue",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(zap)"
+      },
+      {
+        "command": "codeguardian.previewFix",
+        "title": "CodePilotGuardian AI: Preview Fix Diff",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "codeguardian.applyFix",
+        "title": "CodePilotGuardian AI: Apply Current Fix",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(pass-filled)"
+      },
+      {
+        "command": "codeguardian.generateTests",
+        "title": "CodePilotGuardian AI: Generate Regression Tests",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "codeguardian.feedbackAccept",
+        "title": "CodePilotGuardian AI: Accept Suggestion",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(thumbsup)"
+      },
+      {
+        "command": "codeguardian.feedbackReject",
+        "title": "CodePilotGuardian AI: Reject Suggestion",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(thumbsdown)"
+      },
+      {
+        "command": "codeguardian.openDashboard",
+        "title": "CodePilotGuardian AI: Open Debugging Panel",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "codeguardian.quickApplyFix",
+        "title": "CodePilotGuardian AI: Quick Apply Active Fix",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(zap)"
+      },
+      {
+        "command": "codeguardian.navigateToIssue",
+        "title": "CodePilotGuardian AI: Jump to Issue in Code",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "codeguardian.returnToPreviousPosition",
+        "title": "CodePilotGuardian AI: Return to Previous Working Position",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "codeguardian.fixAll",
+        "title": "CodePilotGuardian AI: Fix All Detected Issues",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "codeguardian.showSessionSummary",
+        "title": "CodePilotGuardian AI: Show Debugging Session Summary",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(history)"
+      },
+      {
+        "command": "codeguardian.showTeamInsights",
+        "title": "CodePilotGuardian AI: Show Team Insights",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "codeguardian.acceptInlineFix",
+        "title": "CodePilotGuardian AI: Accept Pending Fix (Tab)",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(check)"
+      },
+      {
+        "command": "codeguardian.dismissInlineFix",
+        "title": "CodePilotGuardian AI: Reject Pending Fix (Esc)",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(close)"
+      },
+      {
+        "command": "codeguardian.nextIssue",
+        "title": "CodePilotGuardian AI: Jump to Next Issue",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "codeguardian.prevIssue",
+        "title": "CodePilotGuardian AI: Jump to Previous Issue",
+        "category": "CodePilotGuardian AI",
+        "icon": "$(arrow-up)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codeguardian.acceptInlineFix",
+        "key": "tab",
+        "when": "editorTextFocus && codeguardian.fixPending"
+      },
+      {
+        "command": "codeguardian.dismissInlineFix",
+        "key": "escape",
+        "when": "editorTextFocus && codeguardian.fixPending"
+      },
+      {
+        "command": "codeguardian.fixAll",
+        "key": "alt+shift+a",
+        "mac": "shift+alt+a",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "codeguardian.nextIssue",
+        "key": "alt+shift+]",
+        "mac": "shift+alt+]",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "codeguardian.prevIssue",
+        "key": "alt+shift+[",
+        "mac": "shift+alt+[",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "codeguardian.quickApplyFix",
+        "key": "alt+shift+f",
+        "mac": "shift+alt+f",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "codeguardian.returnToPreviousPosition",
+        "key": "alt+b",
+        "mac": "cmd+b",
+        "when": "editorTextFocus"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeguardian-sidebar",
+          "title": "CodePilotGuardian AI",
+          "icon": "$(shield)"
+        }
+      ]
+    },
+    "views": {
+      "codeguardian-sidebar": [
+        {
+          "type": "webview",
+          "id": "codeguardian.panelView",
+          "name": "CodePilotGuardian AI Inspector"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CodePilotGuardian AI",
+      "properties": {
+        "codeguardian.backendUrl": {
+          "type": "string",
+          "default": "https://copilotguardian-ai.onrender.com",
+          "description": "CodePilotGuardian AI Backend API service URL."
+        },
+        "codeguardian.autoAnalyzeOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically run analysis when a file is saved."
+        },
+        "codeguardian.deepScanOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Deprecated. Save scans use AI deep analysis only when a real AI provider is selected."
+        },
+        "codeguardian.enableCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show interactive CodeLens buttons above detected bugs."
+        },
+        "codeguardian.maxRepairIterations": {
+          "type": "number",
+          "default": 3,
+          "description": "Maximum number of repair validation attempts after you request a fix."
+        },
+        "codeguardian.enableInlineCompletions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Provide real-time inline ghost-text code suggestions as you write (like Google Colab / Copilot)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./ && node esbuild.js",
+    "watch": "tsc -watch -p ./",
+    "build": "node esbuild.js",
+    "test": "npm run compile && node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^4.1.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.4.0"
+  }
+}
